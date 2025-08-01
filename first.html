@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AgriLens – For Chilli</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(to bottom right, #4CAF50 60%, #FF4C4C 40%);
+      color: #fff;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo img {
+      height: 80px;
+      margin-right: 15px;
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      margin: 0;
+      color: #fff8e7;
+    }
+
+    .logo p {
+      font-style: italic;
+      font-size: 1.1rem;
+      margin: 5px 0 0 0;
+    }
+
+    .menu span {
+      cursor: pointer;
+      margin-left: 25px;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+
+    .menu span:hover {
+      color: #ffeb3b;
+    }
+
+    .hi-text {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 2.8rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-section {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 50px 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: #fff;
+      color: #333;
+      width: 300px;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      transition: 0.3s ease;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: #4CAF50;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: #555;
+    }
+
+    .upload-btn {
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    .upload-btn:hover {
+      background-color: #43a047;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body onload="showUserName()">
+  <header>
+    <div class="logo" style="display: flex; align-items: center;">
+      <img src="logo.png" alt="AgriLens Logo">
+      <div>
+        <h1>AgriLens – For Chilli</h1>
+        <p>Snap It. Save It. Sell It.</p>
+      </div>
+    </div>
+    <div class="menu">
+      <span>🌐 Language</span>
+      <span>📞 Contact Govt</span>
+      <span>☰ More</span>
+      <span onclick="goBackToLogin()">🚪 Exit</span>
+    </div>
+  </header>
+
+  <div class="hi-text" id="welcomeText">👋 Hi!</div>
+
+  <div class="card-section">
+    <div class="card">
+      <h3>Know the Quality of Your Chilli</h3>
+      <p>Upload or scan your crop to get an expert-based AI analysis of chilli quality.</p>
+      <button class="upload-btn">📷 Click or Choose Picture</button>
+    </div>
+    <div class="card">
+      <h3>Check the Health of the Crop</h3>
+      <p>Diagnose diseases, nutrient deficiencies, or pest attacks in real-time.</p>
+      <button class="upload-btn">📷 Click or Choose Picture</button>
+    </div>
+    <div class="card">
+      <h3>Know the Price in the Market</h3>
+      <p>Check today’s chilli rates in your local mandi or nearest market.</p>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 AgriLens. Helping Farmers. Improving Agriculture.
+  </footer>
+
+  <script>
+    function goBackToLogin() {
+      localStorage.removeItem("userName");
+      localStorage.removeItem("phoneNumber");
+      window.location.href = "login.html";
+    }
+
+    function showUserName() {
+      const user = localStorage.getItem("userName");
+      const welcome = document.getElementById("welcomeText");
+      if (user && user.trim() !== "") {
+        welcome.innerText = `👋 Hi, ${user.trim()}!`;
+      } else {
+        welcome.innerText = "👋 Hi!";
+      }
+    }
+  </script>
+</body>
+</html>
